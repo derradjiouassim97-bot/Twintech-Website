@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.derradjiouassim97_bot.twa",
+        "sha256_cert_fingerprints": ["DA:54:31:E6:4B:01:05:AC:77:76:A3:2C:1A:C6:0F:66:03:7E:94:CA:84:9F:E0:86:B0:A6:9B:EA:A7:04:C5:A3"]
+      }
+    }]
