@@ -8,8 +8,8 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <link rel="manifest" href="manifest.webmanifest" id="ttManifest">
-    <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="48x48" href="icons/favicon-48.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
     <title>Twin Tech - المتجر الإلكتروني الشامل</title>
     <!-- apply saved theme before first paint (no light->dark flash) -->
     <script>try{if(localStorage.getItem('tt_store_theme')!=='light')document.documentElement.classList.add('dark')}catch(e){}</script>
@@ -890,6 +890,12 @@ html .mobile-nav-btn{font-size:12px!important}
 .drawer-cat svg{width:20px;height:20px;color:var(--mut);flex:none}
 .drawer-cat .dc-n{margin-right:auto;min-width:30px;padding:3px 9px;border-radius:999px;background:var(--field,rgba(148,163,184,.18));font-size:12px;font-weight:800;color:var(--mut);text-align:center}
 body.no-scroll{overflow:hidden}
+.drawer-install{margin:8px 0 4px;border:1px solid var(--ac);background:linear-gradient(135deg,rgba(34,211,238,.10),rgba(99,102,241,.12))}
+.drawer-install img{width:30px;height:30px;border-radius:9px;flex:none;object-fit:cover;background:#000}
+.drawer-install .di-tx{display:flex;flex-direction:column;gap:1px;text-align:right;min-width:0;flex:1}
+.drawer-install .di-tx b{font-size:14px;font-weight:900}
+.drawer-install .di-tx small{font-size:11px;font-weight:700;color:var(--mut)}
+.drawer-install>svg:last-child{color:var(--ac)}
 .pc-top{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:30px}
 .pc-badges{display:flex;align-items:center;gap:4px;min-width:0;flex:1;overflow:hidden}
 .pcb{display:inline-flex;align-items:center;white-space:nowrap;padding:3px 9px;border-radius:999px;font-size:10px;font-weight:900;line-height:1.25;box-shadow:0 4px 10px -5px rgba(0,0,0,.4)}
@@ -940,7 +946,7 @@ html,body{max-width:100%;overflow-x:hidden}
                 <nav class="hidden md:flex space-x-1 space-x-reverse bg-slate-900/55 p-1.5 rounded-full border border-slate-700/60 shadow-inner relative" style="backdrop-filter: blur(18px) saturate(180%);">
                     <div id="desktopSlider" class="liquid-pill-slider"></div>
                     <button onclick="switchTab('store')" id="tab-store" class="nav-btn relative z-10 flex items-center px-5 py-2 rounded-full text-xs font-extrabold text-brand-600 dark:text-white"><i data-lucide="store" class="w-4 h-4 ml-2"></i> المتجر</button>
-                    <button onclick="switchTab('track')" id="tab-track" class="nav-btn relative z-10 flex items-center px-5 py-2 rounded-full text-xs font-bold text-slate-300 hover:text-white"><i data-lucide="truck" class="w-4 h-4 ml-2"></i> تتبع الطلبات</button>
+                    <button onclick="switchTab('track')" id="tab-track" class="nav-btn relative z-10 flex items-center px-5 py-2 rounded-full text-xs font-bold text-slate-300 hover:text-white"><i data-lucide="receipt" class="w-4 h-4 ml-2"></i> طلباتي</button>
                 </nav>
 
                 <!-- Actions -->
@@ -967,7 +973,7 @@ html,body{max-width:100%;overflow-x:hidden}
         <div class="ios-liquid-bar p-1.5 w-full max-w-md flex justify-around items-center">
             <div id="mobileSlider" class="liquid-pill-slider"></div>
             <button onclick="switchTab('store')" id="mobile-tab-store" class="mobile-nav-btn relative z-10 px-3 py-2 flex flex-col items-center justify-center text-brand-600 dark:text-white text-[10px] font-extrabold flex-1"><i data-lucide="store" class="w-4 h-4"></i><span class="mt-0.5">التسوق</span></button>
-            <button onclick="switchTab('track')" id="mobile-tab-track" class="mobile-nav-btn relative z-10 px-3 py-2 flex flex-col items-center justify-center text-slate-700 dark:text-slate-300 text-[10px] font-bold flex-1"><i data-lucide="truck" class="w-4 h-4"></i><span class="mt-0.5">تتبع طلبي</span></button>
+            <button onclick="switchTab('track')" id="mobile-tab-track" class="mobile-nav-btn relative z-10 px-3 py-2 flex flex-col items-center justify-center text-slate-700 dark:text-slate-300 text-[10px] font-bold flex-1"><i data-lucide="receipt" class="w-4 h-4"></i><span class="mt-0.5">طلباتي</span></button>
         </div>
     </div>
 
@@ -1024,27 +1030,24 @@ html,body{max-width:100%;overflow-x:hidden}
 
         <!-- TAB 2: ORDER TRACKING -->
         <section id="page-track" class="hidden space-y-6">
-            <div class="glass-panel p-6 rounded-3xl space-y-4 max-w-2xl mx-auto">
+            <div class="glass-panel p-5 sm:p-6 rounded-3xl space-y-4 max-w-2xl mx-auto">
                 <div class="flex items-center gap-3 border-b border-slate-200 dark:border-slate-700 pb-3">
-                    <div class="p-3 bg-brand-500/15 text-brand-600 rounded-2xl"><i data-lucide="truck" class="w-6 h-6"></i></div>
+                    <div class="p-3 bg-brand-500/15 text-brand-600 rounded-2xl"><i data-lucide="receipt" class="w-6 h-6"></i></div>
                     <div>
-                        <h2 class="text-base font-extrabold">تتبع حالة طلبك</h2>
-                        <p class="text-xs text-slate-500">أدخل رقم هاتفك أو رقم الطلب لمعرفة أين وصل طلبك</p>
+                        <h2 class="text-base font-extrabold">طلباتي</h2>
+                        <p class="text-xs text-slate-500">كل طلباتك على هذا الجهاز مع حالتها، أو ابحث برقم الطلب</p>
                     </div>
                 </div>
-
-                <div class="space-y-2.5">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                        <div><label class="block mb-1 text-[11px] font-bold">رقم الطلب</label><input type="text" id="trackOrderNo" dir="ltr" placeholder="ORD-XXXXX" onkeydown="if(event.key==='Enter')performTracking()" class="w-full p-3 rounded-2xl text-xs font-semibold font-mono"></div>
-                        <div><label class="block mb-1 text-[11px] font-bold">رقم الهاتف</label><input type="tel" id="trackPhone" dir="ltr" inputmode="numeric" maxlength="10" oninput="this.value=this.value.replace(/\D/g,'').slice(0,10)" placeholder="0550000000" onkeydown="if(event.key==='Enter')performTracking()" class="w-full p-3 rounded-2xl text-xs font-semibold"></div>
+                <div class="space-y-2">
+                    <label class="block text-[11px] font-bold" for="trackOrderNo">البحث برقم الطلب</label>
+                    <div class="flex gap-2">
+                        <input type="text" id="trackOrderNo" dir="ltr" autocomplete="off" autocapitalize="characters" placeholder="ORD-XXXXX" onkeydown="if(event.key==='Enter')performTracking()" class="flex-1 min-w-0 p-3 rounded-2xl text-xs font-semibold font-mono">
+                        <button onclick="performTracking()" class="px-5 bg-brand-600 text-white rounded-2xl font-bold text-xs shadow-md">بحث</button>
                     </div>
-                    <p class="text-[10px] text-slate-400">لا حاجة لأي حساب: يكفي أحدهما، وعند إدخالهما معاً تُطابَق البيانات للتأكد أكثر.</p>
                     <input type="hidden" id="trackInput">
-                    <button onclick="performTracking()" class="w-full py-3 bg-brand-600 text-white rounded-2xl font-bold text-xs shadow-md">تتبّع طلبي</button>
+                    <div id="trackingResults" class="space-y-3"></div>
                 </div>
-
-                <div id="myOrders" class="space-y-2"></div>
-                <div id="trackingResults" class="space-y-3 pt-2"></div>
+                <div id="myOrders" class="space-y-3 pt-1"></div>
             </div>
         </section>
 
@@ -1079,7 +1082,7 @@ html,body{max-width:100%;overflow-x:hidden}
             </div>
             <div id="cartItemsList" class="space-y-2"></div>
             <div id="cartSummary" class="space-y-3"></div>
-            <p class="text-[10px] text-slate-400 text-center">🔓 لا حاجة لإنشاء حساب — ستحصل على رقم طلب لتتبعه به أو برقم هاتفك.</p>
+            <p class="text-[10px] text-slate-400 text-center">🔓 لا حاجة لإنشاء حساب — ستحصل على رقم طلب، وتبقى كل طلباتك محفوظة في «طلباتي» على هذا الجهاز.</p>
             <form id="cartForm" onsubmit="processCustomerCheckout(event)" class="space-y-3 border-t border-slate-200 dark:border-slate-700 pt-3 text-xs font-semibold">
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div><label class="block mb-1 font-bold">الاسم الكامل *</label><input type="text" id="checkoutName" required placeholder="مثال: محمد علي" class="w-full p-2.5 rounded-xl"></div>
@@ -1117,7 +1120,7 @@ html,body{max-width:100%;overflow-x:hidden}
             <p class="text-xs text-slate-500">سنتصل بك قريباً لتأكيد الطلب والتوصيل.</p>
             <div class="rounded-2xl bg-brand-500/10 p-3"><div class="text-[10px] text-slate-500">رقم الطلب</div><div id="doneNo" class="font-mono font-black text-lg"></div><div class="text-xs font-bold mt-1">الإجمالي: <span id="doneTotal" class="text-brand-600"></span></div></div>
             <a id="doneWaBtn" target="_blank" rel="noopener" class="hidden items-center justify-center gap-1.5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">💬 أبلغ المتجر عبر واتساب</a>
-            <div class="grid grid-cols-2 gap-2"><button onclick="copyOrderNo()" class="py-2.5 rounded-xl bg-white/70 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700 text-xs font-bold">نسخ الرقم</button><button id="doneTrackBtn" data-act="track" class="py-2.5 rounded-xl bg-brand-600 text-white text-xs font-bold">تتبع الطلب</button></div>
+            <div class="grid grid-cols-2 gap-2"><button onclick="copyOrderNo()" class="py-2.5 rounded-xl bg-white/70 dark:bg-slate-800/70 border border-slate-200/70 dark:border-slate-700 text-xs font-bold">نسخ الرقم</button><button id="doneTrackBtn" data-act="track" class="py-2.5 rounded-xl bg-brand-600 text-white text-xs font-bold">عرض طلباتي</button></div>
             <button onclick="closeOrderDone()" class="text-xs font-bold text-slate-500 underline">متابعة التسوق</button>
         </div>
     </div>
@@ -1212,6 +1215,7 @@ html,body{max-width:100%;overflow-x:hidden}
         let currentTab = 'store';
         function switchTab(tabId) {
             currentTab = tabId;
+            if (tabId === 'track') setTimeout(() => { renderMyOrders(); refreshMyOrders(); }, 0);
             ['store', 'track'].forEach(t => {
                 const p = document.getElementById(`page-${t}`);
                 if (p) p.classList.add('hidden');
@@ -1369,7 +1373,7 @@ html,body{max-width:100%;overflow-x:hidden}
         function loadSavedAccount() {
             const acc = store.get('tt_cust_acc', {});
             if (acc.name) {
-                [['accName', 'checkoutName', acc.name], ['accPhone', 'checkoutPhone', acc.phone], ['trackPhone', 'trackPhone', acc.phone], ['accAddress', 'checkoutAddress', acc.address]].forEach(([a, b, v]) => { [a, b].forEach(id => { const el = $(id); if (el && v) el.value = v; }); });
+                [['accName', 'checkoutName', acc.name], ['accPhone', 'checkoutPhone', acc.phone], ['accAddress', 'checkoutAddress', acc.address]].forEach(([a, b, v]) => { [a, b].forEach(id => { const el = $(id); if (el && v) el.value = v; }); });
                 if (acc.wilaya) { const w = $('checkoutWilaya'); if (w) { w.value = acc.wilaya; try { fillCommunes(); syncDeliveryUi(); } catch (_) {} } }
             }
         }
@@ -1915,9 +1919,9 @@ html,body{max-width:100%;overflow-x:hidden}
                 items: customerCart.map(i => ({ id: i.id, name: i.name, price: i.price, qty: i.qty, color: i.color, size: i.size })), subtotal: t.sub, couponCode: appliedCoupon ? appliedCoupon.code : '', couponDiscount: t.disc, deliveryFee: t.fee, grandTotal: t.total, status: 'not_ready', createdAtMs: Date.now() };
             try {
                 if (appliedCoupon && await reserveCoupon(appliedCoupon.code) === 'full') { toast('نفدت عدد مرات استعمال هذا الكوبون', 'error'); appliedCoupon = null; renderCart(); return; }
-                await db.collection('stores').doc(STORE_CLOUD_ID).collection('orders').add(payload);
+                const _oref = await db.collection('stores').doc(STORE_CLOUD_ID).collection('orders').add(payload);
                 saveCustomerAccountLocally(c.name, c.phone, c.address || (store.get('tt_cust_acc', {}).address || ''), c.wilaya);
-                myOrders = [{ orderNo, phone: c.phone, at: Date.now(), total: t.total }].concat(myOrders).slice(0, 10); store.set('tt_my_orders', myOrders);
+                myOrders = [{ orderNo, at: Date.now(), total: t.total }].concat(myOrders).slice(0, 300); store.set('tt_my_orders', myOrders); ordCache[orderNo] = slimOrder(Object.assign({}, payload, { _id: _oref.id })); saveOrdCache();
                 lastOrderMsg = buildOrderMsg({ c, items: payload.items, t, orderNo, coupon: payload.couponCode });
                 customerCart = []; appliedCoupon = null; saveCart(); closeCartModal(); showOrderDone(orderNo, t.total, c);
             } catch (er) { toast('حدث خطأ أثناء إرسال الطلب: ' + er.message, 'error'); } finally { btn.disabled = false; }
@@ -1947,10 +1951,44 @@ html,body{max-width:100%;overflow-x:hidden}
         function saveCustomerAccountLocally(name, phone, address, wilaya) { store.set('tt_cust_acc', { name, phone, address, wilaya: wilaya || (store.get('tt_cust_acc', {}).wilaya || '') }); loadSavedAccount(); }
 
         /* ---------- tracking ---------- */
+        /* ---------- طلباتي: كل طلبات الجهاز + حالتها ---------- */
+        let ordCache = store.get('tt_ord_cache', {}) || {}, myRefBusy = false;
+        const saveOrdCache = () => { try { store.set('tt_ord_cache', ordCache); } catch (e) {} };
+        const slimOrder = o => ({ _id: o._id, orderNo: o.orderNo, status: o.status, statusHistory: (o.statusHistory || []).map(h => ({ status: h.status, at: h.at })), deliveryMethod: o.deliveryMethod, items: (o.items || []).map(i => ({ name: i.name, qty: i.qty, price: i.price, color: i.color, size: i.size })), couponCode: o.couponCode, couponDiscount: o.couponDiscount, deliveryFee: o.deliveryFee, grandTotal: o.grandTotal, customerConfirmedAtMs: o.customerConfirmedAtMs || 0, createdAtMs: o.createdAtMs || 0 });
+        const ownsOrder = no => (myOrders || []).some(m => String(m.orderNo || '').toUpperCase() === String(no || '').toUpperCase());
+        async function fetchOrderByNo(no) {
+            const sn = await db.collection('stores').doc(STORE_CLOUD_ID).collection('orders').where('orderNo', '==', no).limit(1).get();
+            if (sn.empty) return null; const d = sn.docs[0]; return Object.assign({}, d.data(), { _id: d.id });
+        }
+        function orderCardHtml(o, can) {
+                    const pk = String(o.deliveryMethod || '').indexOf('استلام') === 0, stp = pk ? ['not_ready', 'ready', 'delivered'] : STEPS, lbl = s => pk ? (s === 'ready' ? 'جاهز للاستلام' : s === 'delivered' ? 'تم الاستلام ✓' : STATUS[s][0]) : STATUS[s][0], st = [lbl(o.status in STATUS ? o.status : 'not_ready'), (STATUS[o.status] || STATUS.not_ready)[1]], idx = stp.indexOf(o.status), hist = {}; (o.statusHistory || []).forEach(h => { hist[h.status] = h.at; });
+                    const stepsHtml = o.status === 'cancelled' ? '<div class="p-2 rounded-xl bg-rose-50 text-rose-700 text-xs font-bold">تم إلغاء هذا الطلب</div>' : `<div class="flex items-start">${stp.map((s, k) => `<div class="flex-1 text-center space-y-1"><div class="mx-auto w-7 h-7 rounded-full flex items-center justify-center text-[11px] font-black ${k <= idx ? 'bg-emerald-500 text-white' : 'bg-slate-200 dark:bg-slate-700 text-slate-400'}">${k <= idx ? '✓' : k + 1}</div><div class="text-[10px] font-bold ${k <= idx ? '' : 'text-slate-400'}">${lbl(s)}</div>${hist[s] ? `<div class="text-[9px] text-slate-400">${new Date(hist[s]).toLocaleDateString('ar-DZ')}</div>` : ''}</div>`).join('')}</div>`;
+                    return `<div class="p-4 rounded-2xl bg-white/60 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60 space-y-3 text-xs"><div class="flex justify-between items-center font-bold gap-2"><span class="font-mono">${esc(o.orderNo)}</span><span class="px-2.5 py-1 rounded-full text-[10px] ${st[1]}">${st[0]}</span></div>${stepsHtml}${trkActions(o, can)}
+                        <div class="space-y-1 border-t border-slate-200/60 dark:border-slate-700/60 pt-2">${(o.items || []).map(i => `<div class="flex justify-between gap-2"><span class="truncate">${esc(i.name)} ×${esc(i.qty)}${[i.color, i.size].filter(Boolean).length ? ' <span class="text-slate-400">(' + esc([i.color, i.size].filter(Boolean).join('، ')) + ')</span>' : ''}</span><span>${fmt(i.price * i.qty)} د.ج</span></div>`).join('')}
+                        ${o.couponDiscount ? `<div class="flex justify-between text-emerald-600"><span>كوبون ${esc(o.couponCode)}</span><span>-${fmt(o.couponDiscount)} د.ج</span></div>` : ''}${pk ? '<div class="flex justify-between text-slate-500"><span>الاستلام</span><span>من المحل 🏬</span></div>' : `<div class="flex justify-between text-slate-500"><span>التوصيل</span><span>${o.deliveryFee ? fmt(o.deliveryFee) + ' د.ج' : 'مجاني'}</span></div>`}
+                        <div class="flex justify-between font-black text-sm pt-1"><span>الإجمالي</span><span class="text-brand-600">${fmt(o.grandTotal)} د.ج</span></div></div></div>`;
+        }
         function renderMyOrders() {
             const b = $('myOrders'); if (!b) return;
-            b.innerHTML = myOrders.length ? '<div class="flex items-center justify-between gap-2"><div class="text-[11px] font-bold text-slate-400">طلباتي الأخيرة على هذا الجهاز</div><button type="button" data-act="clrmy" class="text-[10px] font-bold text-rose-500 underline">مسح الكل</button></div><div class="flex flex-wrap gap-2">'
-                + myOrders.map(o => `<span class="inline-flex items-stretch rounded-xl overflow-hidden bg-white/60 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700 text-[11px] font-bold"><button type="button" data-act="track" data-id="${esc(o.orderNo)}" class="px-3 py-1.5">${esc(o.orderNo)} · ${fmt(o.total)} د.ج</button><button type="button" data-act="delmy" data-id="${esc(o.orderNo)}" aria-label="حذف رقم التتبع من هذا الجهاز" class="px-2 text-slate-400 hover:text-rose-500 border-r border-slate-200/70 dark:border-slate-700">✕</button></span>`).join('') + '</div>' : '';
+            if (!myOrders.length) { b.innerHTML = '<div class="text-center py-8 space-y-2"><div class="text-4xl">🧾</div><div class="text-xs font-bold text-slate-500">لا توجد طلبات على هذا الجهاز بعد</div><button type="button" onclick="switchTab(\'store\')" class="px-4 py-2 rounded-xl bg-brand-600 text-white text-xs font-bold">تصفّح المنتجات</button></div>'; return; }
+            const list = myOrders.slice().sort((a, b) => (b.at || 0) - (a.at || 0));
+            b.innerHTML = `<div class="flex items-center justify-between gap-2"><div class="text-xs font-extrabold">طلباتي على هذا الجهاز (${list.length})</div><div class="flex items-center gap-3"><button type="button" data-act="refreshmy" class="text-[11px] font-bold text-brand-600">🔄 تحديث</button><button type="button" data-act="clrmy" class="text-[10px] font-bold text-rose-500 underline">مسح الكل</button></div></div>`
+                + list.map(m => {
+                    const no = String(m.orderNo || '').toUpperCase(), o = ordCache[no];
+                    const card = o && !o.missing ? orderCardHtml(o, true) : `<div class="p-4 rounded-2xl bg-white/60 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60 flex justify-between items-center gap-2 text-xs font-bold"><span class="font-mono">${esc(m.orderNo)}</span><span class="text-slate-500">${o && o.missing ? 'لم يعد الطلب موجوداً في المتجر' : 'جارٍ التحميل…'}</span></div>`;
+                    return `<div class="space-y-1">${card}<div class="flex items-center justify-between text-[10px] text-slate-400 px-1"><span>${m.at ? new Date(m.at).toLocaleString('ar-DZ') : ''}</span><button type="button" data-act="delmy" data-id="${esc(m.orderNo)}" class="font-bold hover:text-rose-500">إزالة من هذا الجهاز ✕</button></div></div>`;
+                }).join('');
+        }
+        async function refreshMyOrders() {
+            if (!db || !myOrders.length || myRefBusy) return; myRefBusy = true;
+            const nos = myOrders.slice().sort((a, b) => (b.at || 0) - (a.at || 0)).slice(0, 60).map(m => String(m.orderNo || '').toUpperCase());
+            try {
+                for (let i = 0; i < nos.length; i += 5) {
+                    await Promise.all(nos.slice(i, i + 5).map(async no => { try { const o = await fetchOrderByNo(no); ordCache[no] = o ? slimOrder(o) : { orderNo: no, missing: true }; } catch (e) {} }));
+                    renderMyOrders();
+                }
+                saveOrdCache();
+            } finally { myRefBusy = false; }
         }
         /* ---------- إلغاء الطلب (قبل التجهيز) / تأكيد الاستلام ---------- */
         function trkActions(o, can) {
@@ -1978,7 +2016,7 @@ html,body{max-width:100%;overflow-x:hidden}
                 });
                 toast(r === 'ok' ? 'تم إلغاء طلبك ✓' : r === 'late' ? 'لا يمكن الإلغاء: بدأ المحل بتجهيز الطلب' : 'الطلب غير موجود', r === 'ok' ? 'success' : 'error');
             } catch (e) { toast(ordErr(e), 'error'); }
-            performTracking();
+            refreshMyOrders(); if ($('trackOrderNo').value.trim()) performTracking();
         }
         async function confirmMyReceipt(el) {
             if (!db) return toast('الخدمة غير متوفرة', 'error');
@@ -1992,32 +2030,21 @@ html,body{max-width:100%;overflow-x:hidden}
                 });
                 toast(r === 'ok' ? 'شكراً! تم تأكيد استلامك للطلب ✓' : 'لا يمكن تأكيد الاستلام الآن', r === 'ok' ? 'success' : 'error');
             } catch (e) { toast(ordErr(e), 'error'); }
-            performTracking();
+            refreshMyOrders(); if ($('trackOrderNo').value.trim()) performTracking();
         }
         async function performTracking(q) {
-            const on = $('trackOrderNo'), ph = $('trackPhone'), out = $('trackingResults');
-            if (q) { if (/^ORD-/i.test(String(q))) { on.value = String(q); ph.value = ''; } else ph.value = String(q); }
-            const ono = on.value.trim().toUpperCase().replace(/\s/g, ''), pho = ph.value.trim(), digits = pho.replace(/\D/g, '');
-            if (!ono && !pho) return toast('أدخل رقم الطلب أو رقم الهاتف أو الإثنين معاً', 'error'); if (!db) return toast('الخدمة غير متوفرة', 'error');
+            const on = $('trackOrderNo'), out = $('trackingResults');
+            if (q) on.value = String(q);
+            const ono = on.value.trim().toUpperCase().replace(/\s/g, '');
+            if (!ono) { out.innerHTML = ''; return toast('أدخل رقم الطلب', 'error'); }
+            if (!db) return toast('الخدمة غير متوفرة', 'error');
             out.innerHTML = '<div class="skel h-24 rounded-2xl"></div>';
             try {
-                const col = db.collection('stores').doc(STORE_CLOUD_ID).collection('orders'), qs = [];
-                if (ono) qs.push(col.where('orderNo', '==', ono));
-                else { if (digits.length >= 9) qs.push(col.where('phoneDigits', '==', digits)); qs.push(col.where('customer.phone', '==', pho)); }
-                const seen = new Set(); let orders = [];
-                (await Promise.all(qs.map(x => x.get().catch(() => null)))).forEach(s => s && s.docs.forEach(d => { if (!seen.has(d.id)) { seen.add(d.id); orders.push(Object.assign({}, d.data(), { _id: d.id })); } }));
-                if (ono && digits.length >= 9) orders = orders.filter(o => String(o.phoneDigits || '').slice(-9) === digits.slice(-9));
-                orders.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
-                if (!orders.length) { out.innerHTML = '<p class="text-center text-xs text-rose-500 font-bold py-4">لم يتم العثور على أي طلب بهذه البيانات. تأكد من رقم الطلب أو الهاتف.</p>'; return; }
-                const myNos = new Set((myOrders || []).map(m => String(m.orderNo || '').toUpperCase()));
-                out.innerHTML = orders.map(o => {
-                    const pk = String(o.deliveryMethod || '').indexOf('استلام') === 0, stp = pk ? ['not_ready', 'ready', 'delivered'] : STEPS, lbl = s => pk ? (s === 'ready' ? 'جاهز للاستلام' : s === 'delivered' ? 'تم الاستلام ✓' : STATUS[s][0]) : STATUS[s][0], st = [lbl(o.status in STATUS ? o.status : 'not_ready'), (STATUS[o.status] || STATUS.not_ready)[1]], idx = stp.indexOf(o.status), hist = {}; (o.statusHistory || []).forEach(h => { hist[h.status] = h.at; });
-                    const stepsHtml = o.status === 'cancelled' ? '<div class="p-2 rounded-xl bg-rose-50 text-rose-700 text-xs font-bold">تم إلغاء هذا الطلب</div>' : `<div class="flex items-start">${stp.map((s, k) => `<div class="flex-1 text-center space-y-1"><div class="mx-auto w-7 h-7 rounded-full flex items-center justify-center text-[11px] font-black ${k <= idx ? 'bg-emerald-500 text-white' : 'bg-slate-200 dark:bg-slate-700 text-slate-400'}">${k <= idx ? '✓' : k + 1}</div><div class="text-[10px] font-bold ${k <= idx ? '' : 'text-slate-400'}">${lbl(s)}</div>${hist[s] ? `<div class="text-[9px] text-slate-400">${new Date(hist[s]).toLocaleDateString('ar-DZ')}</div>` : ''}</div>`).join('')}</div>`;
-                    return `<div class="p-4 rounded-2xl bg-white/60 dark:bg-slate-800/60 border border-slate-200/60 dark:border-slate-700/60 space-y-3 text-xs"><div class="flex justify-between items-center font-bold gap-2"><span class="font-mono">${esc(o.orderNo)}</span><span class="px-2.5 py-1 rounded-full text-[10px] ${st[1]}">${st[0]}</span></div>${stepsHtml}${trkActions(o, myNos.has(String(o.orderNo || '').toUpperCase()) || (!!ono && digits.length >= 9))}
-                        <div class="space-y-1 border-t border-slate-200/60 dark:border-slate-700/60 pt-2">${(o.items || []).map(i => `<div class="flex justify-between gap-2"><span class="truncate">${esc(i.name)} ×${esc(i.qty)}${[i.color, i.size].filter(Boolean).length ? ' <span class="text-slate-400">(' + esc([i.color, i.size].filter(Boolean).join('، ')) + ')</span>' : ''}</span><span>${fmt(i.price * i.qty)} د.ج</span></div>`).join('')}
-                        ${o.couponDiscount ? `<div class="flex justify-between text-emerald-600"><span>كوبون ${esc(o.couponCode)}</span><span>-${fmt(o.couponDiscount)} د.ج</span></div>` : ''}${pk ? '<div class="flex justify-between text-slate-500"><span>الاستلام</span><span>من المحل 🏬</span></div>' : `<div class="flex justify-between text-slate-500"><span>التوصيل</span><span>${o.deliveryFee ? fmt(o.deliveryFee) + ' د.ج' : 'مجاني'}</span></div>`}
-                        <div class="flex justify-between font-black text-sm pt-1"><span>الإجمالي</span><span class="text-brand-600">${fmt(o.grandTotal)} د.ج</span></div></div></div>`;
-                }).join('') + '<button data-act="retrack" class="w-full py-2 rounded-xl bg-white/60 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700 text-xs font-bold">🔄 تحديث الحالة</button>';
+                const o = await fetchOrderByNo(ono);
+                if (!o) { out.innerHTML = '<p class="text-center text-xs text-rose-500 font-bold py-4">لم يتم العثور على طلب بهذا الرقم. تأكد من كتابته كما وصلك (مثال: ORD-XXXXX).</p>'; return; }
+                const mine = ownsOrder(o.orderNo);
+                if (mine) { ordCache[String(o.orderNo).toUpperCase()] = slimOrder(o); saveOrdCache(); renderMyOrders(); }
+                out.innerHTML = '<div class="text-[11px] font-bold text-slate-400">نتيجة البحث</div>' + orderCardHtml(o, mine) + '<button type="button" data-act="clrsearch" class="w-full py-2 rounded-xl bg-white/60 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700 text-xs font-bold">إخفاء النتيجة</button>';
             } catch (e) { out.innerHTML = '<p class="text-center text-xs text-rose-500 font-bold">حدث خطأ أثناء البحث.</p>'; }
         }
 
@@ -2034,7 +2061,7 @@ html,body{max-width:100%;overflow-x:hidden}
                 qm: () => { pd.qty = Math.max(1, pd.qty - 1); renderProductModal(true); }, qp: () => { const p = getP(pd.id), mx = pdStock(p); if (pd.qty + 1 > mx) return toast('الكمية المتاحة ' + mx + ' فقط', 'error'); pd.qty++; renderProductModal(true); },
                 addd: () => pdAdd(false), buynow: () => pdAdd(true), share: shareProduct, star: () => { pd.stars = Number(id); renderProductModal(true); }, toreviews: () => $('pdReviews').scrollIntoView({ behavior: 'smooth' }),
                 rm: () => { customerCart.splice(Number(id), 1); saveCart(); renderCart(); }, cinc: () => { const it = customerCart[Number(id)]; if (it && addToCartQty(it, 1)) renderCart(); }, cdec: () => { const it = customerCart[Number(id)]; if (!it) return; it.qty--; if (it.qty <= 0) customerCart.splice(Number(id), 1); saveCart(); renderCart(); },
-                coupon: applyCoupon, rmcoupon: removeCoupon, closecart: closeCartModal, track: () => { closeOrderDone(); switchTab('track'); performTracking(id); }, retrack: () => performTracking(), cancelorder: () => cancelMyOrder(el), delmy: () => { myOrders = myOrders.filter(o => String(o.orderNo) !== String(id)); store.set('tt_my_orders', myOrders); renderMyOrders(); toast('تم حذف رقم التتبع من هذا الجهاز'); }, clrmy: () => { if (el.dataset.arm !== '1') { el.dataset.arm = '1'; const t0 = el.textContent; el.textContent = 'اضغط مرة أخرى للتأكيد'; setTimeout(() => { el.dataset.arm = ''; el.textContent = t0; }, 4000); return; } myOrders = []; store.set('tt_my_orders', myOrders); renderMyOrders(); toast('تم مسح أرقام التتبع من هذا الجهاز'); }, confirmorder: () => confirmMyReceipt(el), lbclose: closeLightbox, lbprev: () => lbMove(-1), lbnext: () => lbMove(1)
+                coupon: applyCoupon, rmcoupon: removeCoupon, closecart: closeCartModal, track: () => { closeOrderDone(); switchTab('track'); }, retrack: () => performTracking(), refreshmy: () => { refreshMyOrders(); toast('جارٍ تحديث طلباتك…'); }, clrsearch: () => { $('trackingResults').innerHTML = ''; $('trackOrderNo').value = ''; }, cancelorder: () => cancelMyOrder(el), delmy: () => { myOrders = myOrders.filter(o => String(o.orderNo) !== String(id)); store.set('tt_my_orders', myOrders); delete ordCache[String(id).toUpperCase()]; saveOrdCache(); renderMyOrders(); toast('تمت إزالة الطلب من هذا الجهاز'); }, clrmy: () => { if (el.dataset.arm !== '1') { el.dataset.arm = '1'; const t0 = el.textContent; el.textContent = 'اضغط مرة أخرى للتأكيد'; setTimeout(() => { el.dataset.arm = ''; el.textContent = t0; }, 4000); return; } myOrders = []; store.set('tt_my_orders', myOrders); ordCache = {}; saveOrdCache(); renderMyOrders(); toast('تم مسح طلبات هذا الجهاز'); }, confirmorder: () => confirmMyReceipt(el), lbclose: closeLightbox, lbprev: () => lbMove(-1), lbnext: () => lbMove(1)
             };
             if (m[a]) m[a]();
         });
@@ -2175,7 +2202,7 @@ html,body{max-width:100%;overflow-x:hidden}
 <script id="tt-v3-js">
 
 (function(){
- const H = {"storeSearchInput": "اكتب اسم المنتج أو القسم الذي تبحث عنه", "sortSelect": "رتّب المنتجات حسب السعر أو الأحدث", "fMin": "أقل سعر تريده بالدينار", "fMax": "أعلى سعر تريده بالدينار", "fRating": "اعرض المنتجات ذات التقييم المختار فأكثر", "trackInput": "اكتب رقم هاتفك أو رقم الطلب الذي وصلك بعد التأكيد", "accName": "اسمك كما تريد أن يصل به الطلب", "accPhone": "رقم تتواصل عليه معك شركة التوصيل", "accWilaya": "ولاية التوصيل لحساب رسوم الشحن", "accAddress": "البلدية والحي والشارع لتصلك الطلبية بسهولة", "checkoutName": "اسمك الكامل لتسجيل الطلب", "checkoutPhone": "سنتصل بك على هذا الرقم لتأكيد الطلب", "checkoutDelivery": "التوصيل إلى المنزل أو مكتب ياليدين (حسب الولاية والبلدية)، أو استلام مجاني من المحل", "checkoutWilaya": "اختر ولاية التوصيل", "checkoutAddress": "البلدية، الحي، الشارع ورقم المنزل إن أمكن", "checkoutNote": "اختياري: وقت مناسب للاتصال أو تفاصيل إضافية"};
+ const H = {"storeSearchInput": "اكتب اسم المنتج أو القسم الذي تبحث عنه", "sortSelect": "رتّب المنتجات حسب السعر أو الأحدث", "fMin": "أقل سعر تريده بالدينار", "fMax": "أعلى سعر تريده بالدينار", "fRating": "اعرض المنتجات ذات التقييم المختار فأكثر", "trackOrderNo": "اكتب رقم الطلب الذي وصلك بعد التأكيد (مثال ORD-XXXXX)", "accName": "اسمك كما تريد أن يصل به الطلب", "accPhone": "رقم تتواصل عليه معك شركة التوصيل", "accWilaya": "ولاية التوصيل لحساب رسوم الشحن", "accAddress": "البلدية والحي والشارع لتصلك الطلبية بسهولة", "checkoutName": "اسمك الكامل لتسجيل الطلب", "checkoutPhone": "سنتصل بك على هذا الرقم لتأكيد الطلب", "checkoutDelivery": "التوصيل إلى المنزل أو مكتب ياليدين (حسب الولاية والبلدية)، أو استلام مجاني من المحل", "checkoutWilaya": "اختر ولاية التوصيل", "checkoutAddress": "البلدية، الحي، الشارع ورقم المنزل إن أمكن", "checkoutNote": "اختياري: وقت مناسب للاتصال أو تفاصيل إضافية"};
  const SKIP = ['checkbox','radio','hidden','file','range','color','button','submit'];
  function labelOf(el){
   let l = el.labels && el.labels[0]; if(!l && el.previousElementSibling && el.previousElementSibling.tagName==='LABEL') l = el.previousElementSibling;
@@ -2337,8 +2364,8 @@ html,body{max-width:100%;overflow-x:hidden}
         <button type="button" class="drawer-link" onclick="drawerGo('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg>الرئيسية</button>
         <button type="button" class="drawer-link" onclick="drawerGo('products')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="5" height="5" rx="1"/><rect x="9.5" y="3" width="5" height="5" rx="1"/><rect x="16" y="3" width="5" height="5" rx="1"/><rect x="3" y="9.5" width="5" height="5" rx="1"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><rect x="16" y="9.5" width="5" height="5" rx="1"/><rect x="3" y="16" width="5" height="5" rx="1"/><rect x="9.5" y="16" width="5" height="5" rx="1"/><rect x="16" y="16" width="5" height="5" rx="1"/></svg>المنتجات</button>
         <button type="button" class="drawer-link" onclick="drawerGo('cart')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6L5 8zM9 8V6a3 3 0 0 1 6 0v2"/></svg>السلة<span id="drawerCartBadge" class="dl-badge hidden">0</span></button>
-        <button type="button" class="drawer-link" onclick="drawerGo('track')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>تتبع الطلب</button>
-        <button type="button" id="drawerInstall" class="drawer-link hidden" onclick="ttInstall()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 19h14"/></svg>تثبيت التطبيق على هاتفك</button>
+        <button type="button" class="drawer-link" onclick="drawerGo('track')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"/><path d="M9 8h6M9 12h6"/></svg>طلباتي</button>
+        <button type="button" id="drawerInstall" class="drawer-link drawer-install hidden" onclick="ttInstall()"><img src="icon-192.png" alt="" width="30" height="30" onerror="this.onerror=null;var l=document.getElementById('shopLogoImg');if(l&&l.src)this.src=l.src"><span class="di-tx"><b>تثبيت تطبيق المتجر</b><small>أضفه إلى شاشة هاتفك الرئيسية</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 19h14"/></svg></button>
         <button type="button" class="drawer-link" onclick="toggleDarkMode()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>الوضع الليلي / النهاري</button>
         <div class="drawer-sep"></div>
         <div class="drawer-sec">الفئات</div>
@@ -2376,13 +2403,13 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDrawer()});
 document.addEventListener('DOMContentLoaded',()=>{const di=document.getElementById('drawerSearch');if(!di)return;di.addEventListener('keydown',e=>{if(e.key!=='Enter')return;e.preventDefault();const v=di.value.trim();closeDrawer();switchTab('store');const si=document.getElementById('storeSearchInput');si.value=v;commitSearch();drawerScroll()})});
 </script>
 <div id="ttIabBar" class="hidden" role="dialog" aria-label="افتح في المتصفح">
-    <div class="ib-ic"><img src="icons/icon-192.png" alt="" width="44" height="44"></div>
+    <div class="ib-ic"><img src="icon-192.png" alt="" width="44" height="44"></div>
     <div class="ib-tx"><b>افتح المتجر في المتصفح</b><span id="ttIabSub">لتجربة أسرع وتثبيته كتطبيق على هاتفك</span></div>
     <button type="button" id="ttIabGo" class="ib-go" onclick="ttOpenBrowser()">فتح في Chrome</button>
     <button type="button" class="ib-x" onclick="ttIabDismiss()" aria-label="إغلاق">✕</button>
 </div>
 <div id="ttInstallBar" class="hidden" role="dialog" aria-label="تثبيت التطبيق">
-    <div class="ib-ic"><img src="icons/icon-192.png" alt="" width="44" height="44"></div>
+    <div class="ib-ic"><img src="icon-192.png" alt="" width="44" height="44"></div>
     <div class="ib-tx"><b id="ttIbTitle">ثبّت تطبيق المتجر</b><span id="ttIbSub">وصول أسرع من شاشة هاتفك الرئيسية</span></div>
     <button type="button" id="ttIbBtn" class="ib-go" onclick="ttInstall()">تثبيت</button>
     <button type="button" class="ib-x" onclick="ttInstallDismiss()" aria-label="إغلاق">✕</button>
@@ -2409,15 +2436,17 @@ document.addEventListener('DOMContentLoaded',()=>{const di=document.getElementBy
   /* manifest احتياطي: إن لم يرفع الاستضافة ملف manifest.webmanifest نبنيه من الصفحة نفسها */
   try{ fetch('manifest.webmanifest',{method:'GET',cache:'no-store'}).then(function(r){ if(!r.ok) throw 0 }).catch(function(){
     var nm=(document.title||'المتجر').split('|')[0].trim()||'المتجر', base=location.href.split('#')[0].split('?')[0];
-    var m={name:nm,short_name:nm.slice(0,12),lang:'ar',dir:'rtl',start_url:base,scope:base.replace(/[^\/]*$/,''),display:'standalone',background_color:'#0b1220',theme_color:'#0b1220',icons:[{src:new URL('icons/icon-192.png',base).href,sizes:'192x192',type:'image/png'},{src:new URL('icons/icon-512.png',base).href,sizes:'512x512',type:'image/png'}]};
+    var m={name:nm,short_name:nm.slice(0,12),lang:'ar',dir:'rtl',start_url:base,scope:base.replace(/[^\/]*$/,''),display:'standalone',background_color:'#0b1220',theme_color:'#0b1220',icons:[{src:new URL('icon-192.png',base).href,sizes:'192x192',type:'image/png'},{src:new URL('icon-512.png',base).href,sizes:'512x512',type:'image/png'}]};
     var l=$('ttManifest'); if(l) l.href=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:'application/manifest+json'}));
   }); }catch(e){}
   if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
     window.addEventListener('load',function(){ navigator.serviceWorker.register('sw.js').catch(function(){}); });
   }
+  function showMsg(t,sub){ var b=$('ttInstallBar'); if(!b) return; $('ttIbTitle').textContent=t; $('ttIbSub').textContent=sub; $('ttIbBtn').classList.add('hidden'); b.classList.remove('hidden'); }
   function showBar(ios){
     if(standalone()) return; try{ var t=+localStorage.getItem(KEY)||0; if(Date.now()-t<7*864e5) return }catch(e){}
     var b=$('ttInstallBar'); if(!b) return;
+    if(!ios){ $('ttIbTitle').textContent='ثبّت تطبيق المتجر'; $('ttIbSub').textContent='وصول أسرع من شاشة هاتفك الرئيسية'; $('ttIbBtn').classList.remove('hidden'); }
     if(ios){ $('ttIbTitle').textContent='ثبّت التطبيق على آيفون'; $('ttIbSub').textContent='اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية»'; $('ttIbBtn').classList.add('hidden'); }
     b.classList.remove('hidden');
   }
@@ -2425,8 +2454,10 @@ document.addEventListener('DOMContentLoaded',()=>{const di=document.getElementBy
   window.addEventListener('appinstalled',function(){ dp=null; var b=$('ttInstallBar'); if(b) b.classList.add('hidden'); var d=$('drawerInstall'); if(d) d.classList.add('hidden'); });
   window.ttInstall=function(){
     if(dp){ dp.prompt(); dp.userChoice.then(function(){ dp=null; var b=$('ttInstallBar'); if(b) b.classList.add('hidden'); var d=$('drawerInstall'); if(d) d.classList.add('hidden'); }); return; }
-    if(isIOS){ var b=$('ttInstallBar'); showBar(true); if(typeof closeDrawer==='function') closeDrawer(); return; }
-    alert('لتثبيت التطبيق: من قائمة المتصفح (⋮) اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».');
+    if(typeof closeDrawer==='function') closeDrawer();
+    if(IAB){ showIab(true); return; }
+    if(isIOS){ showMsg('ثبّت التطبيق على آيفون','اضغط زر المشاركة ثم «إضافة إلى الشاشة الرئيسية»'); return; }
+    showMsg('ثبّت التطبيق من قائمة المتصفح','اضغط ⋮ في أعلى Chrome ثم «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية»');
   };
   /* متصفحات التطبيقات (فيسبوك، إنستغرام، تيك توك...) لا تدعم التثبيت: نرشد الزبون لفتح الرابط في متصفحه */
   var IAB=(function(){ var u=navigator.userAgent||''; if(/FBAN|FBAV|FB_IAB|FBIOS|FB4A/i.test(u)) return 'facebook'; if(/Instagram/i.test(u)) return 'instagram'; if(/musical_ly|BytedanceWebview|TikTok/i.test(u)) return 'tiktok'; if(/Snapchat/i.test(u)) return 'snapchat'; if(/Line\//i.test(u)) return 'line'; return ''; })();
@@ -2444,8 +2475,8 @@ document.addEventListener('DOMContentLoaded',()=>{const di=document.getElementBy
     try{ navigator.clipboard.writeText(location.href.split('#')[0]).then(done,done); }catch(e){ done(); }
   };
   window.ttIabDismiss=function(){ try{localStorage.setItem(IABKEY,String(Date.now()))}catch(e){} var b=$('ttIabBar'); if(b) b.classList.add('hidden'); };
-  function showIab(){
-    try{ var t=+localStorage.getItem(IABKEY)||0; if(Date.now()-t<3*864e5) return }catch(e){}
+  function showIab(force){
+    if(!force){ try{ var t=+localStorage.getItem(IABKEY)||0; if(Date.now()-t<3*864e5) return }catch(e){} }
     var b=$('ttIabBar'); if(!b) return;
     if(!isAndroid){ var g=$('ttIabGo'); if(g) g.textContent='نسخ الرابط'; var sub=$('ttIabSub'); if(sub) sub.textContent=/iphone|ipad|ipod/i.test(navigator.userAgent)?'اضغط ⋯ ثم «فتح في Safari» لتجربة أفضل وتثبيته كتطبيق':'انسخ الرابط وافتحه في متصفحك لتثبيته كتطبيق'; }
     b.classList.remove('hidden');
@@ -2454,7 +2485,8 @@ document.addEventListener('DOMContentLoaded',()=>{const di=document.getElementBy
   window.ttInstallDismiss=function(){ try{localStorage.setItem(KEY,String(Date.now()))}catch(e){} var b=$('ttInstallBar'); if(b) b.classList.add('hidden'); };
   document.addEventListener('DOMContentLoaded',function(){
     if(standalone()) return;
-    if(isIOS&&!IAB){ var d=$('drawerInstall'); if(d) d.classList.remove('hidden'); setTimeout(function(){showBar(true)},6000); }
+    var di=$('drawerInstall'); if(di) di.classList.remove('hidden');
+    if(isIOS&&!IAB){ setTimeout(function(){showBar(true)},6000); }
     try{ var q=new URLSearchParams(location.search); if(q.get('tab')==='track') setTimeout(function(){ if(typeof switchTab==='function') switchTab('track') },700); }catch(e){}
   });
 })();

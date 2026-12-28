@@ -36,8 +36,8 @@
   ],
   "shortcuts": [
     {
-      "name": "تتبع طلبي",
-      "short_name": "تتبع الطلب",
+      "name": "طلباتي",
+      "short_name": "طلباتي",
       "url": "./?tab=track&source=shortcut",
       "icons": [
         {
