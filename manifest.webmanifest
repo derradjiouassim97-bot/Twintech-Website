@@ -1,87 +1,31 @@
 {
   "id": "./",
-  "name": "Twin Tech Store",
+  "name": "Twin Tech - المتجر الإلكتروني",
   "short_name": "Twin Tech",
-  "description": "متجر إلكتروني — تسوّق واطلب بسهولة وتابع طلبك",
   "lang": "ar",
   "dir": "rtl",
-  "start_url": "./?source=pwa",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#000000",
+  "background_color": "#0b1220",
   "theme_color": "#0b1220",
-  "categories": [
-    "shopping"
-  ],
   "icons": [
     {
       "src": "icon-192.png",
       "sizes": "192x192",
-      "type": "image/png",
-      "purpose": "any"
+      "type": "image/png"
     },
     {
       "src": "icon-512.png",
       "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any"
+      "type": "image/png"
     },
     {
       "src": "icon-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
-    }
-  ],
-  "shortcuts": [
-    {
-      "name": "طلباتي",
-      "short_name": "طلباتي",
-      "url": "./?tab=track&source=shortcut",
-      "icons": [
-        {
-          "src": "icon-192.png",
-          "sizes": "192x192"
-        }
-      ]
-    }
-  ],
-  "screenshots": [
-    {
-      "src": "screenshot-1.jpg",
-      "sizes": "720x1475",
-      "type": "image/jpeg",
-      "form_factor": "narrow",
-      "label": "القائمة الجانبية والفئات"
-    },
-    {
-      "src": "screenshot-2.jpg",
-      "sizes": "720x1475",
-      "type": "image/jpeg",
-      "form_factor": "narrow",
-      "label": "صفحة المنتج"
-    },
-    {
-      "src": "screenshot-3.jpg",
-      "sizes": "720x1475",
-      "type": "image/jpeg",
-      "form_factor": "narrow",
-      "label": "سلة الشراء"
-    },
-    {
-      "src": "screenshot-4.jpg",
-      "sizes": "720x1475",
-      "type": "image/jpeg",
-      "form_factor": "narrow",
-      "label": "تأكيد الطلب"
-    },
-    {
-      "src": "screenshot-5.jpg",
-      "sizes": "720x1475",
-      "type": "image/jpeg",
-      "form_factor": "narrow",
-      "label": "تتبع الطلب"
     }
   ]
 }
