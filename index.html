@@ -435,9 +435,13 @@
     
         /* ===== شريط التواصل وحالة المحل (أعلى المتجر) ===== */
         .tt-topbar{background:linear-gradient(90deg,#0b1220,#0f2147);border-bottom:1px solid rgba(255,255,255,.08);padding-top:env(safe-area-inset-top,0px)}
-        .tt-topbar-row{display:flex;align-items:center;gap:.4rem;overflow-x:auto;padding:.4rem .75rem;max-width:80rem;margin:0 auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+        /* شريط تمرير في كل الأحجام */
+.tt-topbar-row{display:flex;align-items:center;flex-wrap:nowrap;cursor:grab;gap:.4rem;overflow-x:auto;padding:.4rem .75rem;max-width:80rem;margin:0 auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
         .tt-topbar-row::-webkit-scrollbar{display:none}
-        @media(min-width:768px){.tt-topbar-row{justify-content:center;flex-wrap:wrap;overflow:visible}}
+        @media(min-width:768px){.tt-topbar-row{padding:.5rem 1.25rem}.tt-chip{font-size:12px;padding:.32rem .8rem}}
+.tt-topbar-row>:first-child{margin-inline-start:auto}.tt-topbar-row>:last-child{margin-inline-end:auto}
+.tt-topbar-row.dragging{cursor:grabbing;user-select:none}.tt-topbar-row.dragging *{pointer-events:none}
+.tt-topbar-row.ov{-webkit-mask-image:linear-gradient(to right,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to right,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
         .tt-chip{display:inline-flex;align-items:center;gap:.3rem;flex:0 0 auto;white-space:nowrap;padding:.28rem .65rem;border-radius:9999px;font-size:11px;font-weight:700;color:#e2e8f0;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);text-decoration:none}
         a.tt-chip:hover{background:rgba(255,255,255,.18)}
         .tt-chip.open{background:rgba(16,185,129,.22);border-color:rgba(52,211,153,.65);color:#6ee7b7}
@@ -797,8 +801,8 @@ html .pcard button.bg-brand-600 svg{width:18px;height:18px}
 @media (max-width:639px){html .pcard.glass-panel{border-radius:20px!important;padding:8px!important}}
 
 /* اللافتة قابلة للنقر */
-/* الإعلان المنزلق: عرضي (Paysage) بنسبة 3:2 */
-.bannerSwiper{height:auto!important;aspect-ratio:3/2}
+/* الإعلان المنزلق: عرضه ضعف ارتفاعه (2:1) */
+.bannerSwiper{height:auto!important;aspect-ratio:2/1}
 .bannerSwiper .swiper-wrapper,.bannerSwiper .swiper-slide{height:100%}
 #bannerSliderWrapper .swiper-slide{cursor:pointer}
 #bannerSliderWrapper .swiper-slide:focus-visible{outline:3px solid var(--ac);outline-offset:-3px}
@@ -890,6 +894,57 @@ html .mobile-nav-btn{font-size:12px!important}
 .drawer-cat svg{width:20px;height:20px;color:var(--mut);flex:none}
 .drawer-cat .dc-n{margin-right:auto;min-width:30px;padding:3px 9px;border-radius:999px;background:var(--field,rgba(148,163,184,.18));font-size:12px;font-weight:800;color:var(--mut);text-align:center}
 body.no-scroll{overflow:hidden}
+.cart-box{display:flex;flex-direction:column;overflow:hidden;padding:20px 8px}
+.cart-scroll{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 8px}
+@media(min-width:640px){.cart-box{padding:24px 12px}.cart-scroll{padding:0 12px}}
+/* أشرطة التمرير: أنحف وأقصر */
+.custom-scrollbar::-webkit-scrollbar{width:4px!important;height:3px!important}
+.custom-scrollbar::-webkit-scrollbar-track:horizontal{margin:0 24%}
+.custom-scrollbar::-webkit-scrollbar-track:vertical{margin:16px 0}
+html ::-webkit-scrollbar{width:5px;height:3px}
+html ::-webkit-scrollbar-track{background:transparent}
+html ::-webkit-scrollbar-thumb{background:rgba(100,116,139,.38);border-radius:99px}
+html.dark ::-webkit-scrollbar-thumb{background:rgba(148,163,184,.32)}
+html{scrollbar-width:thin;scrollbar-color:rgba(100,116,139,.4) transparent}
+@media (max-width:639px){
+  .adv-body{padding:10px 14px 24px;gap:3px;max-width:64%}
+  .adv-title{font-size:15px;line-height:1.2}
+  .adv-text{display:none}
+  .adv-badge{font-size:10px;padding:2px 9px}
+  .adv-now{font-size:19px}.adv-old{font-size:11px}.adv-off{font-size:10px;padding:1px 7px}
+  .adv-cta{padding:5px 12px;font-size:11px;margin-top:0}
+  .adv-media{padding:14px 10px 24px 8px}
+}
+.sch-ov{background:rgba(2,6,15,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.sch-panel{width:100%;max-width:26rem;max-height:90vh;overflow-y:auto;border-radius:26px;padding:18px;-webkit-backdrop-filter:blur(26px) saturate(170%);backdrop-filter:blur(26px) saturate(170%);box-shadow:0 30px 70px -20px rgba(0,0,0,.65),inset 0 1px 0 rgba(255,255,255,.35);direction:rtl;text-align:right}
+html:not(.dark) .sch-panel{background:linear-gradient(160deg,rgba(255,255,255,.78),rgba(255,255,255,.46));border:1px solid rgba(255,255,255,.85);color:#0f172a}
+html.dark .sch-panel{background:linear-gradient(160deg,rgba(40,52,82,.62),rgba(15,23,42,.5));border:1px solid rgba(255,255,255,.16);color:#e8eefc}
+.sch-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;font-size:15px}
+.sch-hd button{width:32px;height:32px;border-radius:50%;background:rgba(148,163,184,.2);border:1px solid rgba(255,255,255,.25);color:inherit;cursor:pointer}
+.sch-st{margin-bottom:12px;border-radius:14px;padding:9px 12px;font-size:12px;font-weight:900}
+.sch-st-on{background:rgba(16,185,129,.18);color:#10b981;border:1px solid rgba(16,185,129,.35)}
+.sch-st-off{background:rgba(244,63,94,.16);color:#f43f5e;border:1px solid rgba(244,63,94,.35)}
+.sch-list{display:flex;flex-direction:column;gap:6px}
+.sch-row{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:6px;align-items:center;border-radius:16px;padding:9px 12px;font-size:12px;font-weight:700;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+html:not(.dark) .sch-row{background:rgba(255,255,255,.55);border:1px solid rgba(255,255,255,.85);box-shadow:0 6px 16px -10px rgba(15,23,42,.35)}
+html.dark .sch-row{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}
+.sch-head{background:transparent!important;border:0!important;box-shadow:none!important;padding-top:2px;padding-bottom:2px;font-size:11px;font-weight:900;opacity:.75}
+.sch-head span:not(:first-child){text-align:center}
+.sch-day{display:flex;align-items:center;gap:6px;font-weight:900}
+.sch-day i{font-style:normal;font-size:9px;font-weight:900;padding:2px 7px;border-radius:999px;background:linear-gradient(135deg,#22d3ee,#6366f1);color:#04111f}
+.sch-t{text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sch-no{opacity:.35}
+.sch-closed{grid-column:2 / 4;text-align:center;font-weight:900;color:#f43f5e}
+.sch-today{background:linear-gradient(135deg,rgba(34,211,238,.28),rgba(99,102,241,.26))!important;border-color:rgba(34,211,238,.7)!important;box-shadow:0 10px 24px -12px rgba(34,211,238,.6)!important}
+.sch-free{display:block;line-height:1.9}
+.sch-note{display:flex;gap:8px;margin-top:12px;border-radius:16px;padding:10px 12px;font-size:11px;font-weight:700;background:rgba(245,158,11,.16);border:1px solid rgba(245,158,11,.4);color:#b45309}
+html.dark .sch-note{color:#fcd34d}
+@media (max-width:767px){
+  html body::before{background:#eef2fb url(bg-light.jpg) center top/cover no-repeat!important}
+  html.dark body::before{background:#070b18 url(bg-dark.jpg) center top/cover no-repeat!important}
+  html:not(.dark) #page-store>.glass-panel,html:not(.dark) #page-track>.glass-panel{background:rgba(255,255,255,.78)!important}
+  html.dark #page-store>.glass-panel,html.dark #page-track>.glass-panel{background:rgba(8,14,30,.62)!important}
+}
 .drawer-install{margin:8px 0 4px;border:1px solid var(--ac);background:linear-gradient(135deg,rgba(34,211,238,.10),rgba(99,102,241,.12))}
 .drawer-install img{width:30px;height:30px;border-radius:9px;flex:none;object-fit:cover;background:#000}
 .drawer-install .di-tx{display:flex;flex-direction:column;gap:1px;text-align:right;min-width:0;flex:1}
@@ -903,7 +958,12 @@ body.no-scroll{overflow:hidden}
 .pc-heart svg{width:16px;height:16px}
 html .pcard .pcard-img.pc-sq{aspect-ratio:1/1;width:100%;height:auto!important;padding:0}
 html .pcard .pcard-img.pc-sq>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover!important;padding:0!important;display:block}
-html,body{max-width:100%;overflow-x:hidden}
+html,body{max-width:100%}
+html{overflow-x:visible!important}
+body{overflow-x:clip!important;overflow-y:visible!important}
+#stickyTop{position:sticky;top:0;z-index:40}
+header.glass-header{position:relative!important;z-index:1}
+#stickyTop .tt-topbar{z-index:2}
 @media (max-width:639px){
   #shopLogoContainer{flex:none}
   #menuBtn{padding:.5rem;border-radius:14px}
@@ -920,11 +980,13 @@ html,body{max-width:100%;overflow-x:hidden}
 <body class="min-h-screen pb-28 md:pb-0 antialiased">
 
     <!-- شريط التواصل وحالة المحل (يُدار من تطبيق المحل) -->
-    <div id="topInfoBar" class="hidden tt-topbar relative z-50"><div id="topInfoRow" class="tt-topbar-row"></div></div>
+    
 
     <div id="announceBar" class="hidden bg-gradient-to-l from-rose-600 to-amber-500 text-white text-xs font-bold text-center py-2 px-10 relative z-50"><span id="announceText"></span><button onclick="closeAnnounce()" class="absolute left-3 top-1/2 -translate-y-1/2 opacity-80 hover:opacity-100" aria-label="إغلاق">✕</button></div>
 
     <!-- Header -->
+    <div id="stickyTop">
+    <div id="topInfoBar" class="hidden tt-topbar relative"><div id="topInfoRow" class="tt-topbar-row"></div></div>
     <header class="glass-header text-white sticky top-0 z-40 shadow-lg">
         <div class="max-w-7xl mx-auto px-4 sm:px-6">
             <div class="flex items-center justify-between h-16 gap-3">
@@ -967,6 +1029,7 @@ html,body{max-width:100%;overflow-x:hidden}
             </div>
         </div>
     </header>
+    </div>
 
     <!-- Mobile Bottom Navigation -->
     <div class="md:hidden fixed bottom-4 left-4 right-4 z-40 flex justify-center">
@@ -1068,14 +1131,15 @@ html,body{max-width:100%;overflow-x:hidden}
     <!-- LIGHTBOX -->
     <div id="lightbox" class="fixed inset-0 bg-black/90 z-[110] hidden items-center justify-center p-4">
         <button data-act="lbclose" class="absolute top-4 left-4 w-10 h-10 rounded-full bg-white/15 text-white text-xl" aria-label="إغلاق">✕</button>
-        <button data-act="lbprev" class="absolute right-3 top-1/2 w-11 h-11 rounded-full bg-white/15 text-white text-2xl">›</button>
-        <button data-act="lbnext" class="absolute left-3 top-1/2 w-11 h-11 rounded-full bg-white/15 text-white text-2xl">‹</button>
+        <button data-act="lbprev" class="absolute right-3 top-1/2 w-11 h-11 rounded-full bg-white/15 text-white flex items-center justify-center" aria-label="الصورة السابقة" dir="ltr"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        <button data-act="lbnext" class="absolute left-3 top-1/2 w-11 h-11 rounded-full bg-white/15 text-white flex items-center justify-center" aria-label="الصورة التالية" dir="ltr"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
         <img id="lbImg" src="" alt="" class="max-w-full max-h-full object-contain">
     </div>
 
     <!-- CART -->
     <div id="cartModal" onclick="if(event.target===this)closeCartModal()" class="fixed inset-0 bg-slate-950/60 modal-backdrop z-50 hidden items-center justify-center p-2 sm:p-4">
-        <div class="glass-panel hg max-w-lg w-full p-4 sm:p-6 space-y-4 max-h-[94vh] overflow-y-auto custom-scrollbar rounded-3xl">
+        <div class="glass-panel hg max-w-lg w-full cart-box max-h-[94vh] rounded-3xl">
+            <div class="cart-scroll custom-scrollbar space-y-4">
             <div class="flex justify-between items-center border-b border-slate-200 dark:border-slate-700 pb-2">
                 <h3 class="font-black text-base flex items-center gap-2"><i data-lucide="shopping-bag" class="w-5 h-5 text-brand-600"></i> سلة الشراء</h3>
                 <button onclick="closeCartModal()" class="p-1 text-slate-400 hover:text-slate-600" aria-label="إغلاق"><i data-lucide="x" class="w-5 h-5"></i></button>
@@ -1102,6 +1166,7 @@ html,body{max-width:100%;overflow-x:hidden}
                     <button type="button" onclick="checkoutViaWhatsapp()" class="py-3 bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs rounded-xl shadow-md flex items-center justify-center gap-1.5"><i data-lucide="message-circle" class="w-4 h-4"></i> إرسال عبر الواتساب</button>
                 </div>
             </form>
+            </div>
         </div>
     </div>
 
@@ -1537,6 +1602,7 @@ html,body{max-width:100%;overflow-x:hidden}
             const w = $('waFloat'); if (w) { if (sw) { w.href = 'https://wa.me/' + sw; w.classList.remove('hidden'); } else w.classList.add('hidden'); }
             const t = $('waSupportTile'); if (t) { if (sw) t.href = 'https://wa.me/' + sw; else t.removeAttribute('href'); }
             try { renderTopInfo(); } catch (e) { console.warn(e); }
+            try { ttTopbarFx(); } catch (e) { }
         }
 
 
@@ -1556,12 +1622,29 @@ html,body{max-width:100%;overflow-x:hidden}
         function schedParts(c, d) { const sc = c.schedule || {}, r = sc[d] || sc[String(d)]; if (!r || r.on === false) return []; return ['m', 'e'].map(k => r[k]).filter(x => x && x.on !== false && x.f && x.t).map(x => x.f + '–' + x.t); }
         const ttUseSched = c => !!(c.scheduleOn && c.schedule && typeof c.schedule === 'object');
         const ttHasHours = c => ttUseSched(c) || !!String(c.hours || '').trim();
+        function schedPeriods(c, d) { const sc = c.schedule || {}, r = sc[d] || sc[String(d)]; if (!r || r.on === false) return null; const f = k => { const x = r[k]; return x && x.on !== false && x.f && x.t ? x.f + '–' + x.t : ''; }; const m = f('m'), e = f('e'); return m || e ? { m, e } : null; }
+        function ttTopbarFx() {
+            const row = $('topInfoRow'); if (!row) return;
+            const chk = () => row.classList.toggle('ov', row.scrollWidth > row.clientWidth + 4);
+            chk(); setTimeout(chk, 300);
+            if (row._fx) return; row._fx = 1;
+            window.addEventListener('resize', chk);
+            row.addEventListener('wheel', e => { if (row.scrollWidth <= row.clientWidth) return; const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY; row.scrollLeft += d; e.preventDefault(); }, { passive: false });
+            let down = false, sx = 0, sl = 0, moved = false;
+            row.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' || e.button) return; down = true; moved = false; sx = e.clientX; sl = row.scrollLeft; });
+            window.addEventListener('pointermove', e => { if (!down) return; const dx = e.clientX - sx; if (Math.abs(dx) > 4) { moved = true; row.classList.add('dragging'); } if (moved) row.scrollLeft = sl - dx; });
+            window.addEventListener('pointerup', () => { if (!down) return; down = false; setTimeout(() => row.classList.remove('dragging'), 0); });
+        }
         function openSchedule() {
             const c = ctc(), today = new Date().getDay(); let m = $('schedModal');
-            if (!m) { m = document.createElement('div'); m.id = 'schedModal'; m.className = 'fixed inset-0 z-[130] bg-black/50 flex items-center justify-center p-4'; m.onclick = e => { if (e.target === m) m.remove(); }; document.body.appendChild(m); }
-            const st = c.shopOpen === true ? `<div class="mb-3 rounded-xl px-3 py-2 text-xs font-black bg-emerald-500/15 text-emerald-600">🟢 المحل مفتوح الآن${c.shopNote ? ' — ' + esc(c.shopNote) : ''}</div>` : c.shopOpen === false ? `<div class="mb-3 rounded-xl px-3 py-2 text-xs font-black bg-rose-500/15 text-rose-600">🔴 المحل مغلق الآن${c.shopNote ? ' — ' + esc(c.shopNote) : ''}</div>` : '';
-            const body = ttUseSched(c) ? SCH_ORD.map(d => { const p = schedParts(c, d); return `<div class="flex justify-between gap-3 rounded-xl px-3 py-2 ${d === today ? 'bg-brand-500/15 font-black' : 'bg-slate-100/70 dark:bg-slate-800/60'}"><span>${SCH_DN[d]}${d === today ? ' (اليوم)' : ''}</span><span dir="ltr" class="${p.length ? '' : 'text-rose-500'}">${p.length ? p.map(esc).join(' · ') : 'مغلق'}</span></div>`; }).join('') : `<div class="rounded-xl px-3 py-3 bg-slate-100/70 dark:bg-slate-800/60 leading-7">${esc(c.hours || '')}</div>`;
-            m.innerHTML = `<div class="w-full max-w-sm max-h-[90vh] overflow-y-auto rounded-3xl bg-white dark:bg-slate-900 text-slate-800 dark:text-slate-100 p-5 shadow-2xl"><div class="flex items-center justify-between mb-3"><b class="text-sm">🕒 مواقيت العمل</b><button type="button" onclick="document.getElementById('schedModal').remove()" aria-label="إغلاق" class="p-1">✕</button></div>${st}<div dir="ltr" class="space-y-1.5 text-xs text-left">${body}</div><div class="mt-3 flex gap-2 rounded-2xl bg-amber-500/15 border border-amber-500/40 p-3 text-[11px] font-bold text-amber-700 dark:text-amber-300"><span>⚠️</span><span>مواقيت العمل قابلة للتغيير في أي وقت (عطل، ظروف طارئة…). نرجو التأكد من حالة المحل «مفتوح / مغلق» في أعلى الصفحة قبل الحضور.</span></div></div>`;
+            if (!m) { m = document.createElement('div'); m.id = 'schedModal'; m.className = 'sch-ov fixed inset-0 z-[130] flex items-center justify-center p-4'; m.onclick = e => { if (e.target === m) m.remove(); }; document.body.appendChild(m); }
+            const st = c.shopOpen === true ? `<div class="sch-st sch-st-on">🟢 المحل مفتوح الآن${c.shopNote ? ' — ' + esc(c.shopNote) : ''}</div>` : c.shopOpen === false ? `<div class="sch-st sch-st-off">🔴 المحل مغلق الآن${c.shopNote ? ' — ' + esc(c.shopNote) : ''}</div>` : '';
+            const head = '<div class="sch-row sch-head"><span>اليوم</span><span>🌅 الصباح</span><span>🌙 المساء</span></div>';
+            const body = ttUseSched(c) ? head + SCH_ORD.map(d => {
+                const p = schedPeriods(c, d), t = d === today;
+                return `<div class="sch-row${t ? ' sch-today' : ''}"><span class="sch-day">${SCH_DN[d]}${t ? '<i>اليوم</i>' : ''}</span>` + (p ? `<span class="sch-t${p.m ? '' : ' sch-no'}" dir="rtl">${p.m ? String(p.m).split(/\s*[–-]\s*/).map(x => '<bdi dir="ltr">' + x + '</bdi>').join(' - ') : '—'}</span><span class="sch-t${p.e ? '' : ' sch-no'}" dir="rtl">${p.e ? String(p.e).split(/\s*[–-]\s*/).map(x => '<bdi dir="ltr">' + x + '</bdi>').join(' - ') : '—'}</span>` : '<span class="sch-closed">مغلق</span>') + '</div>';
+            }).join('') : `<div class="sch-row sch-free">${esc(c.hours || '')}</div>`;
+            m.innerHTML = `<div class="sch-panel"><div class="sch-hd"><b>🕒 مواقيت العمل</b><button type="button" onclick="document.getElementById('schedModal').remove()" aria-label="إغلاق">✕</button></div>${st}<div class="sch-list">${body}</div><div class="sch-note"><span>⚠️</span><span>مواقيت العمل قابلة للتغيير في أي وقت (عطل، ظروف طارئة…). نرجو التأكد من حالة المحل «مفتوح / مغلق» في أعلى الصفحة قبل الحضور.</span></div></div>`;
         }
 
         /* ---------- قنوات التواصل المتعددة ---------- */
@@ -1738,7 +1821,7 @@ html,body{max-width:100%;overflow-x:hidden}
             <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                 <div class="space-y-2">
                     <div class="pcard-img relative h-72 sm:h-96 cursor-zoom-in" data-act="zoom">${imgs.length ? `<img src="${esc(imgs[pd.idx])}" alt="${esc(p.name)}" referrerpolicy="no-referrer">` : '<i data-lucide="image" class="w-12 h-12 text-slate-400"></i>'}
-                        ${imgs.length > 1 ? `<button data-act="gprev" class="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/85 dark:bg-slate-900/80 shadow font-black">›</button><button data-act="gnext" class="absolute left-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/85 dark:bg-slate-900/80 shadow font-black">‹</button><span class="absolute bottom-2 left-2 px-2 py-0.5 rounded-full bg-black/55 text-white text-[10px] font-bold">${pd.idx + 1}/${imgs.length}</span>` : ''}
+                        ${imgs.length > 1 ? `<button data-act="gprev" class="absolute right-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/85 dark:bg-slate-900/80 shadow font-black flex items-center justify-center" aria-label="الصورة السابقة" dir="ltr"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button><button data-act="gnext" class="absolute left-2 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/85 dark:bg-slate-900/80 shadow font-black flex items-center justify-center" aria-label="الصورة التالية" dir="ltr"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><span class="absolute bottom-2 left-2 px-2 py-0.5 rounded-full bg-black/55 text-white text-[10px] font-bold">${pd.idx + 1}/${imgs.length}</span>` : ''}
                         ${pct > 0 ? `<span class="absolute top-2 right-2 px-2 py-1 rounded-lg bg-rose-600 text-white text-xs font-black">-${pct}%</span>` : ''}</div>
                     ${imgs.length > 1 ? `<div class="flex gap-2 overflow-x-auto custom-scrollbar pb-1">${imgs.map((u, i) => `<button data-act="thumb" data-id="${i}" class="w-16 h-16 shrink-0 pcard-img border-2 ${i === pd.idx ? 'border-brand-600' : 'border-transparent'}"><img src="${esc(u)}" alt="" loading="lazy"></button>`).join('')}</div>` : ''}
                 </div>
@@ -2366,7 +2449,6 @@ html,body{max-width:100%;overflow-x:hidden}
         <button type="button" class="drawer-link" onclick="drawerGo('cart')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6L5 8zM9 8V6a3 3 0 0 1 6 0v2"/></svg>السلة<span id="drawerCartBadge" class="dl-badge hidden">0</span></button>
         <button type="button" class="drawer-link" onclick="drawerGo('track')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3z"/><path d="M9 8h6M9 12h6"/></svg>طلباتي</button>
         <button type="button" id="drawerInstall" class="drawer-link drawer-install hidden" onclick="ttInstall()"><img src="icon-192.png" alt="" width="30" height="30" onerror="this.onerror=null;var l=document.getElementById('shopLogoImg');if(l&&l.src)this.src=l.src"><span class="di-tx"><b>تثبيت تطبيق المتجر</b><small>أضفه إلى شاشة هاتفك الرئيسية</small></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M5 19h14"/></svg></button>
-        <button type="button" class="drawer-link" onclick="toggleDarkMode()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>الوضع الليلي / النهاري</button>
         <div class="drawer-sep"></div>
         <div class="drawer-sec">الفئات</div>
         <div id="drawerCats"></div>
@@ -2491,5 +2573,65 @@ document.addEventListener('DOMContentLoaded',()=>{const di=document.getElementBy
   });
 })();
 </script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* خط قريب من خط الآيفون */
+html body, html body *:not(code):not(pre){font-family:-apple-system,BlinkMacSystemFont,"IBM Plex Sans Arabic",system-ui,sans-serif!important}
+/* Liquid Glass للنوافذ */
+html [id$="Modal"]{background:rgba(2,6,15,.32)!important;-webkit-backdrop-filter:blur(6px)!important;backdrop-filter:blur(6px)!important}
+html [id$="Modal"]>div, html .drawer{
+  background:linear-gradient(145deg,rgba(255,255,255,.72),rgba(255,255,255,.48) 45%,rgba(255,255,255,.62))!important;
+  -webkit-backdrop-filter:blur(28px) saturate(190%)!important;backdrop-filter:blur(28px) saturate(190%)!important;
+  border:1px solid rgba(255,255,255,.55)!important;
+  box-shadow:inset 0 1.5px 1px rgba(255,255,255,.85),inset 0 -1px 1px rgba(255,255,255,.3),inset 0 0 24px rgba(255,255,255,.18),0 24px 60px -12px rgba(0,0,0,.45)!important}
+html [id$="Modal"]>div{border-radius:34px!important}
+html.dark [id$="Modal"]>div, html.dark .drawer{
+  background:linear-gradient(145deg,rgba(62,78,108,.62),rgba(14,22,40,.58) 45%,rgba(30,44,72,.62))!important;
+  border-color:rgba(255,255,255,.16)!important;
+  box-shadow:inset 0 1.5px 1px rgba(255,255,255,.32),inset 0 -1px 1px rgba(255,255,255,.1),inset 0 0 24px rgba(255,255,255,.05),0 24px 60px -12px rgba(0,0,0,.65)!important}
+html [id$="Modal"] :is(input,select,textarea){background-color:rgba(255,255,255,.45)!important;border:1px solid rgba(255,255,255,.55)!important;border-radius:16px!important}
+html.dark [id$="Modal"] :is(input,select,textarea){background-color:rgba(255,255,255,.08)!important;border-color:rgba(255,255,255,.14)!important}
+html [id$="Modal"] button[class*="bg-"]{border-radius:999px!important;box-shadow:inset 0 1px 1px rgba(255,255,255,.45),0 8px 20px -10px rgba(0,0,0,.5)!important}
+</style>
+<style>
+/* صف البحث: ترتيب أصغر وبحث أكبر */
+#searchWrap{flex:1 1 0!important;min-width:0!important}
+#searchWrap+#sortSelect{flex:none!important;align-self:flex-start;width:108px!important;min-width:0!important;height:48px!important;min-height:0!important;padding:0 8px!important;font-size:11px!important}
+#filterBtn{align-self:flex-start;height:48px;width:42px;justify-content:center;padding:0!important;flex:none}
+#storeSearchInput{height:48px!important;font-size:13px!important}
+#searchWrap>svg{top:16px!important}
+/* حدود وكتابات أوضح في الوضع الفاتح */
+html:not(.dark) :is(#sortSelect,#storeSearchInput){border:1.5px solid #7f98b5!important;background-color:#fff!important}
+html:not(.dark){--mut:#3f4d63}
+html:not(.dark) :is(.text-slate-300,.text-slate-400,.text-slate-500){color:#475569!important}
+html:not(.dark) input::placeholder, html:not(.dark) textarea::placeholder{color:#475569!important;opacity:1}
+html:not(.dark) #searchWrap :is(p,small,div:not(#searchSuggest)){color:#334155!important}
+html.dark :is(.text-slate-400,.text-slate-500){color:#b6c2d4!important}
+</style>
+<style>
+/* زر الترتيب بنفس ارتفاع زر التصفية */
+html .gsel.in-row:has(>#sortSelect){flex:none;align-self:flex-start;width:84px;height:48px}
+html .gsel>#sortSelect.gsel-native{width:100%!important;height:100%!important}
+html #sortSelect+.gsel-btn{height:48px!important;min-height:0!important;padding:0 8px!important;gap:4px;font-size:11px!important;border-radius:16px!important}
+html #sortSelect+.gsel-btn svg{width:13px;height:13px}
+html:not(.dark) #sortSelect+.gsel-btn{border:1.5px solid #7f98b5!important;background:#fff!important}
+</style>
+<style>
+/* الوضع النهاري: شفافية وضوء */
+html:not(.dark) body{background:
+ radial-gradient(60% 38% at 100% 8%,rgba(125,211,252,.55),transparent 70%),
+ radial-gradient(55% 36% at 0% 45%,rgba(196,181,253,.48),transparent 70%),
+ radial-gradient(70% 40% at 80% 100%,rgba(253,224,171,.45),transparent 70%),
+ #eef4fb!important;background-attachment:fixed!important}
+html:not(.dark) .glass-panel{background:linear-gradient(145deg,rgba(255,255,255,.62),rgba(255,255,255,.28) 48%,rgba(255,255,255,.48))!important;
+ -webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);
+ border:1px solid rgba(255,255,255,.9)!important;
+ box-shadow:inset 0 1.5px 1px #fff,inset 0 0 22px rgba(255,255,255,.4),0 0 0 1px rgba(100,130,170,.18),0 16px 36px -18px rgba(30,64,120,.38)!important}
+html:not(.dark) [id$="Modal"]>div, html:not(.dark) .drawer{background:linear-gradient(145deg,rgba(255,255,255,.66),rgba(255,255,255,.38) 45%,rgba(224,242,254,.56))!important}
+</style>
+<style>
+html:not(.dark) .sch-st-on{color:#065f46!important;background:rgba(209,250,229,.85)!important;border-color:#059669!important}
+html:not(.dark) .sch-st-off{color:#991b1b!important;background:rgba(254,226,226,.85)!important;border-color:#dc2626!important}
+</style>
 </body>
 </html>

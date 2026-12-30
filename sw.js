@@ -1,37 +1,25 @@
-/* Service Worker للمتجر — تسريع التحميل + العمل عند ضعف الاتصال. غيّر رقم النسخة عند تعديل هذا الملف. */
-const VER = 'shop-v3';
-const SHELL = VER + '-shell', LIBS = VER + '-libs';
-const LIB_HOSTS = ['cdn.tailwindcss.com', 'unpkg.com', 'cdn.jsdelivr.net', 'cdnjs.cloudflare.com', 'fonts.googleapis.com', 'fonts.gstatic.com', 'www.gstatic.com'];
+/* Service Worker لمتجر Twin Tech. غيّر رقم الإصدار عند تعديل الأيقونات */
+const CACHE = 'twintech-v1';
+const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon-192.png', 'icon-512.png'];
+/* مكتبات التصميم فقط. بيانات Firebase لا تُخزَّن هنا حتى تبقى الأسعار حديثة */
+const CDN = ['cdn.tailwindcss.com', 'unpkg.com', 'www.gstatic.com', 'cdn.jsdelivr.net', 'fonts.googleapis.com', 'fonts.gstatic.com'];
 
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(SHELL).then(c => c.addAll(['icon-192.png', 'icon-512.png', 'manifest.webmanifest']).catch(() => {})).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
 });
 self.addEventListener('activate', e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => !k.startsWith(VER)).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+  e.waitUntil(caches.keys()
+    .then(keys => Promise.all(keys.filter(k => k.startsWith('twintech-') && k !== CACHE).map(k => caches.delete(k))))
+    .then(() => self.clients.claim()));
 });
-
 self.addEventListener('fetch', e => {
-  const req = e.request; if (req.method !== 'GET') return;
+  const req = e.request;
+  if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  // بيانات المتجر (Firestore) تُجلب دائماً من الشبكة — التطبيق نفسه يحتفظ بنسخة محلية
-  if (/firestore\.googleapis\.com|firebaseio\.com|googleapis\.com\/(identitytoolkit|v1)/.test(url.host + url.pathname)) return;
-
-  // صفحة المتجر: الشبكة أولاً (لتصلك التحديثات فوراً) ثم النسخة المخزّنة عند انقطاع الإنترنت
-  if (req.mode === 'navigate') {
-    e.respondWith(fetch(req).then(r => { const cp = r.clone(); caches.open(SHELL).then(c => c.put(req, cp)); return r; })
-      .catch(() => caches.match(req, { ignoreSearch: true }).then(m => m || caches.match(self.registration.scope) || caches.match('./'))));
-    return;
-  }
-  // مكتبات الإنترنت والخطوط: من الذاكرة أولاً مع تحديث في الخلفية
-  if (LIB_HOSTS.includes(url.host)) {
-    e.respondWith(caches.open(LIBS).then(c => c.match(req).then(m => {
-      const net = fetch(req).then(r => { if (r && (r.ok || r.type === 'opaque')) c.put(req, r.clone()); return r; }).catch(() => m);
-      return m || net;
-    })));
-    return;
-  }
-  // ملفات نفس الموقع (أيقونات...): من الذاكرة أولاً
-  if (url.origin === location.origin) {
-    e.respondWith(caches.match(req).then(m => m || fetch(req).then(r => { if (r.ok) { const cp = r.clone(); caches.open(SHELL).then(c => c.put(req, cp)); } return r; })));
-  }
+  if (url.origin !== location.origin && !CDN.includes(url.hostname)) return;
+  /* الشبكة أولاً، والنسخة المخزنة عند انقطاع الإنترنت */
+  e.respondWith(fetch(req).then(res => {
+    if (res.ok || res.type === 'opaque') { const copy = res.clone(); e.waitUntil(caches.open(CACHE).then(c => c.put(req, copy))); }
+    return res;
+  }).catch(() => caches.match(req).then(hit => hit || (req.mode === 'navigate' ? caches.match('index.html') : Response.error()))));
 });
