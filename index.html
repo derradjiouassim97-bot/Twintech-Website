@@ -2633,5 +2633,55 @@ html:not(.dark) [id$="Modal"]>div, html:not(.dark) .drawer{background:linear-gra
 html:not(.dark) .sch-st-on{color:#065f46!important;background:rgba(209,250,229,.85)!important;border-color:#059669!important}
 html:not(.dark) .sch-st-off{color:#991b1b!important;background:rgba(254,226,226,.85)!important;border-color:#dc2626!important}
 </style>
+<style id="ttDeskFix">
+/* الحاسوب فقط: كل الإعلانات ظاهرة معاً وتملأ العرض */
+@media (min-width:1024px){
+html body #adsBannerBox{max-width:none!important}
+html body #adsBannerBox .bannerSwiper{aspect-ratio:auto!important;height:auto!important}
+html body #bannerSliderWrapper{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-flow:dense;gap:12px;transform:none!important;transition:none!important;height:auto!important}
+html body #bannerSliderWrapper>.swiper-slide{width:auto!important;height:340px!important;margin:0!important;opacity:1!important;transform:none!important;border-radius:20px;overflow:hidden;pointer-events:auto!important}
+html body #bannerSliderWrapper>.swiper-slide>*{height:100%}
+html body #bannerSliderWrapper>.swiper-slide-duplicate{display:none!important}
+html body #bannerSliderWrapper>.swiper-slide:only-child{grid-column:1/-1}
+/* ثلاثة إعلانات: واحد كبير واثنان فوق بعضهما */
+html body #bannerSliderWrapper:has(>.swiper-slide:nth-child(3):last-child)>.swiper-slide:first-child{grid-row:span 2;height:692px!important}
+html body #adsBannerBox :is(.swiper-pagination,.swiper-button-next,.swiper-button-prev){display:none!important}
+}
+/* زر التصفية أوسع */
+html body #filterBtn{width:auto!important;min-width:84px;padding:0 16px!important;white-space:nowrap}
+/* قوائم زجاجية بكتابة واضحة */
+html body .hg-pop, html body .hg-fixed{background:rgba(255,255,255,.84)!important;-webkit-backdrop-filter:blur(24px) saturate(180%)!important;backdrop-filter:blur(24px) saturate(180%)!important;border:1px solid #fff!important;box-shadow:inset 0 1px 1px #fff,0 18px 44px -12px rgba(15,35,70,.45)!important}
+html body :is(.hg-pop,.hg-fixed) *{color:#0f172a!important}
+html.dark body .hg-pop, html.dark body .hg-fixed{background:rgba(17,27,48,.84)!important;border-color:rgba(255,255,255,.18)!important;box-shadow:inset 0 1px 1px rgba(255,255,255,.22),0 18px 44px -12px rgba(0,0,0,.7)!important}
+html.dark body :is(.hg-pop,.hg-fixed) *{color:#f8fafc!important}
+html body :is(.hg-pop,.hg-fixed) :is([aria-selected="true"],[aria-pressed="true"],[class*="bg-brand-"]){background:#0369a1!important}
+html body :is(.hg-pop,.hg-fixed) :is([aria-selected="true"],[aria-pressed="true"],[class*="bg-brand-"]), html body :is(.hg-pop,.hg-fixed) :is([aria-selected="true"],[aria-pressed="true"],[class*="bg-brand-"]) *{color:#fff!important}
+#ttShield{position:fixed;inset:0;z-index:149;display:none;touch-action:none}
+</style>
+<script id="ttTapOutside">
+/* اللمسة خارج القائمة تغلقها فقط ولا تضغط ما تحتها */
+(function () {
+  var sh = document.createElement('div'); sh.id = 'ttShield'; document.body.appendChild(sh);
+  var tapping = false;
+  function open() { return document.querySelector('.hg-pop.on, .hg-fixed.on'); }
+  function sync() { if (!tapping) sh.style.display = open() ? 'block' : 'none'; }
+  new MutationObserver(sync).observe(document.body, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] });
+  sh.addEventListener('pointerdown', function () { tapping = true; });
+  function done() { tapping = false; sync(); }
+  sh.addEventListener('pointercancel', done);
+  sh.addEventListener('click', function (e) {
+    e.preventDefault(); e.stopPropagation();
+    var p = open();
+    if (p) {
+      document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+      if (p.classList.contains('on')) {
+        if (p.id === 'filterPanel' && window.toggleFilterPanel) window.toggleFilterPanel();
+        else p.classList.remove('on');
+      }
+    }
+    setTimeout(done, 0);
+  });
+})();
+</script>
 </body>
 </html>
